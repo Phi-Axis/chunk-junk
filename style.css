@@ -265,3 +265,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .sheet-card{width:100%;max-width:480px;background:var(--paper);border-radius:30px;padding:24px 20px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
 .sheet-card p{margin:0 4px 18px;font-family:var(--round);font-size:15px;font-weight:600;color:var(--green-ink);text-align:center;white-space:pre-wrap;line-height:1.7}
 .sheet-card .btn+.btn{margin-top:8px}
+
+/* 取り出す・瞬間取り出し：読み上げ音声の操作欄を非表示（空白も残さない） */
+#v-practice.no-tts #pdockMain .row:first-child{display:none}
+#v-practice.no-tts #pdockMain .row+.row{margin-top:0}

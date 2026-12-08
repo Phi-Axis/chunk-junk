@@ -310,6 +310,8 @@ function renderPractice() {
   // MP3が登録されていれば、馴染ませるモードは「一覧＋音声プレーヤー」
   const listMode = P.mode === 'learn' && !!P.audioUrl;
   $('v-practice').classList.toggle('listmode', listMode);
+  // 取り出す・瞬間取り出しでは読み上げ音声の操作欄を表示しない
+  $('v-practice').classList.toggle('no-tts', P.mode !== 'learn');
   $('pList').hidden = !listMode;
   $('pSingle').hidden = listMode;
   $('playerDock').hidden = !listMode;
