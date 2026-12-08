@@ -1,5 +1,5 @@
 // 更新を公開するときは、この番号を上げてください（例: v2 → v3）
-const CACHE = 'chunk-drill-v2';
+const CACHE = 'chunk-drill-v3';
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
