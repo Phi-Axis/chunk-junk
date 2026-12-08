@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3b2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="瞬間チャンク">
+<title>瞬間チャンク</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ホーム -->
+<section id="v-home" class="view">
+  <header class="bar"><h1>瞬間チャンク</h1></header>
+  <main class="scroll">
+    <h2>今日のトレーニング</h2>
+    <div id="todayList" class="list"></div>
+    <h2>過去のトレーニング</h2>
+    <div id="pastList" class="list"></div>
+    <div class="backup">
+      <button id="backupBtn" class="link">バックアップ</button>
+      <span>・</span>
+      <button id="restoreBtn" class="link">復元</button>
+      <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </main>
+  <footer class="dock">
+    <button id="newBtn" class="btn primary wide">＋ 教材を登録</button>
+  </footer>
+</section>
+
+<!-- 教材の登録 -->
+<section id="v-import" class="view" hidden>
+  <header class="bar"><button class="back" data-home>‹</button><h1>教材を登録</h1></header>
+  <main class="scroll">
+    <p class="hint">ChatGPTが作成した教材（JSON）を、そのまま貼り付けてください。</p>
+    <button id="pasteBtn" class="btn ghost wide">クリップボードから貼り付け</button>
+    <textarea id="importText" class="paste" placeholder="ここに貼り付け" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <p id="importMsg" class="error"></p>
+  </main>
+  <footer class="dock">
+    <button id="importBtn" class="btn primary wide">登録する</button>
+  </footer>
+</section>
+
+<!-- 教材の編集 -->
+<section id="v-edit" class="view" hidden>
+  <header class="bar"><button class="back" data-home>‹</button><h1>教材を編集</h1></header>
+  <main class="scroll" id="editBody"></main>
+  <footer class="dock two">
+    <button id="deleteBtn" class="btn danger">削除</button>
+    <button id="saveBtn" class="btn primary">保存</button>
+  </footer>
+</section>
+
+<!-- 練習 -->
+<section id="v-practice" class="view" hidden>
+  <header class="bar pbar">
+    <button class="back" data-home>‹</button>
+    <div class="seg" id="modeSeg">
+      <button data-mode="learn">馴染ませる</button>
+      <button data-mode="recall">取り出す</button>
+      <button data-mode="quick">瞬間取り出し</button>
+    </div>
+  </header>
+  <div class="pmeta">
+    <div class="pfocus">
+      <span id="pFocusLabel" class="tag"></span>
+      <span id="pFocus" class="focus"></span>
+      <span id="pFocusNote" class="note"></span>
+    </div>
+    <div class="pcount"><b id="pNum"></b><span id="pLap"></span></div>
+  </div>
+  <main class="scroll pbody">
+    <div id="pPromptLabel" class="plabel"></div>
+    <div id="pPrompt" class="prompt"></div>
+    <div id="koArea" class="ko-area">
+      <div id="pKo" class="ko" lang="ko"></div>
+      <div id="pChunks" class="chunks" lang="ko"></div>
+      <div id="pHidden" class="ko-hidden">タップして確認</div>
+    </div>
+    <details id="pExpl" class="expl"><summary>解説</summary><div id="pExplText"></div></details>
+  </main>
+  <footer class="dock pdock">
+    <div class="row">
+      <button id="rateBtn" class="btn ghost rate"></button>
+      <button id="playBtn" class="btn play">▶ 音声</button>
+    </div>
+    <div class="row">
+      <button id="prevBtn" class="btn ghost">前へ</button>
+      <button id="toggleBtn" class="btn ghost"></button>
+      <button id="nextBtn" class="btn primary">次へ</button>
+    </div>
+  </footer>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
