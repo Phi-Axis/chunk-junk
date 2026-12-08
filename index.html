@@ -31,7 +31,7 @@
       <button id="backupBtn" class="link">バックアップ</button>
       <span class="dot">·</span>
       <button id="restoreBtn" class="link">復元</button>
-      <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+      <input id="restoreFile" type="file" accept="application/json,.json,application/zip,.zip" hidden>
     </div>
   </main>
   <footer class="dock">
@@ -82,6 +82,8 @@
     <div class="pcount"><b id="pNum"></b><span id="pLap"></span></div>
   </div>
   <main class="scroll pbody">
+    <div id="pList" class="plist" hidden></div>
+    <div id="pSingle">
     <div id="pPromptLabel" class="plabel"></div>
     <div id="pPrompt" class="prompt"></div>
     <div id="koArea" class="ko-area">
@@ -90,8 +92,9 @@
       <div id="pHidden" class="ko-hidden">タップして確認</div>
     </div>
     <details id="pExpl" class="expl"><summary>解説</summary><div id="pExplText"></div></details>
+    </div>
   </main>
-  <footer class="dock pdock">
+  <footer id="pdockMain" class="dock pdock">
     <div class="row">
       <button id="rateBtn" class="btn ghost rate"></button>
       <button id="playBtn" class="btn play">▶ 音声</button>
@@ -102,7 +105,30 @@
       <button id="nextBtn" class="btn primary">次へ</button>
     </div>
   </footer>
+  <footer id="playerDock" class="dock pdock player" hidden>
+    <div class="seek">
+      <span id="aCur">0:00</span>
+      <input id="aSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="再生位置">
+      <span id="aDur">0:00</span>
+    </div>
+    <div class="row">
+      <button id="aRestart" class="btn ghost icon" aria-label="先頭に戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6l-9 6 9 6z"/></svg></button>
+      <button id="aPlay" class="btn primary"></button>
+      <button id="aLoop" class="btn ghost icon" aria-label="全体リピート"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
+      <button id="aRate" class="btn ghost rate"></button>
+    </div>
+  </footer>
 </section>
+
+<input id="audioFile" type="file" accept=".mp3,audio/mpeg,audio/mp3,audio/*" hidden>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <p id="sheetMsg"></p>
+    <button id="sheetOk" class="btn primary wide"></button>
+    <button id="sheetCancel" class="btn ghost wide">閉じる</button>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
